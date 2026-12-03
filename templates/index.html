@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uptime Monitor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Uptime Monitor</h1>
+                <p>Monitor your websites in real time</p>
+            </div>
+            <div class="live-indicator">
+                <span></span> Monitoring Active
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Monitored Websites</p>
+                <h2 id="totalSites">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Websites UP</p>
+                <h2 id="upSites">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Websites DOWN</p>
+                <h2 id="downSites">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Uptime</p>
+                <h2 id="averageUptime">0%</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Website -->
+        <section class="panel">
+
+            <h2>Add a Website</h2>
+
+            <div class="add-form">
+                <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                >
+
+                <button onclick="addWebsite()">+ Add Website</button>
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+        <!-- Website List -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Monitored Websites</h2>
+                <button class="refresh-btn" onclick="loadWebsites()">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="websiteList">
+                Loading websites...
+            </div>
+
+        </section>
+
+        <!-- Response Time Chart -->
+        <section class="panel">
+
+            <h2>Response Time History</h2>
+
+            <select id="chartWebsite" onchange="loadChart()">
+                <option value="">Select a website</option>
+            </select>
+
+            <div class="chart-container">
+                <canvas id="responseChart"></canvas>
+            </div>
+
+        </section>
+
+        <footer>
+            Website Uptime Monitor | Built with Python and Flask
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

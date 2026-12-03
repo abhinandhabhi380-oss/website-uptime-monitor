@@ -1,0 +1,9 @@
+streamlit 
+flask 
+requests
+groq 
+python-dotenv 
+google-genai>=1.0.0
+pandas 
+APScheduler>=3.11,<4 
+Groq
